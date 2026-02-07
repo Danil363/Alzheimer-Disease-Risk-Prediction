@@ -1,0 +1,17 @@
+from sklearn.pipeline import Pipeline
+from xgboost import XGBClassifier
+
+def build_model(preprocessor):
+    model = Pipeline(steps=[
+        ("preprocess", preprocessor),
+        ("model", XGBClassifier(
+            n_estimators=200,
+            max_depth=5,
+            learning_rate=0.05,
+            subsample=0.8,
+            colsample_bytree=0.8,
+            eval_metric="logloss",
+            random_state=42
+        ))
+    ])
+    return model
